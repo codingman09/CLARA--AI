@@ -77,7 +77,15 @@ function formatInline(text, isDark) {
 export default function MessageContent({ content, isDark }) {
   if (!content) return null;
 
-  const segments = content.split(/(```[\s\S]*?```)/g);
+  const text = Array.isArray(content)
+    ? content.map((p) => (typeof p === 'string' ? p : p?.text || '')).filter(Boolean).join('\n')
+    : typeof content === 'string'
+      ? content
+      : String(content ?? '');
+
+  if (!text) return null;
+
+  const segments = text.split(/(```[\s\S]*?```)/g);
 
   return (
     <div className="space-y-2.5 text-[15px] leading-7">

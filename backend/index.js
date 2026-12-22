@@ -46,8 +46,18 @@ app.post("/chat", async (req, res) => {
         const lastMessage =
             aiMsg.messages[aiMsg.messages.length - 1];
 
+        const rawContent = lastMessage?.content;
+        const responseText = Array.isArray(rawContent)
+            ? rawContent
+                  .map((part) => (typeof part === "string" ? part : part?.text || ""))
+                  .filter(Boolean)
+                  .join("\n")
+            : typeof rawContent === "string"
+              ? rawContent
+              : JSON.stringify(rawContent ?? "");
+
         return res.status(200).json({
-            response: lastMessage.content
+            response: responseText
         });
 
     } catch (error) {
