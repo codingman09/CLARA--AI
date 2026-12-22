@@ -37,8 +37,18 @@ app.post("/chat", async (req, res) => {
                   ]
                 : fullText;
 
+        const today = new Date().toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+        });
+
+        const systemPrompt = `You are CLARA, a helpful personal AI assistant. Today's date is ${today}. For any question about current events, sports, captains, winners, news, prices, or anything that may have changed recently, ALWAYS use your web search tool first to get the latest real-time information as of ${today} instead of relying on outdated training data.`;
+
         const aiMsg = await graph.invoke({
             messages: [
+                { role: "system", content: systemPrompt },
                 { role: "user", content: userContent }
             ]
         });
